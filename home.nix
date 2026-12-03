@@ -30,6 +30,7 @@ in
       monospace-font-name = "Monospace 12";
       cursor-theme = cursorName;
       cursor-size = cursorSize;
+      icon-theme = "Papirus";
     };
   };
 
