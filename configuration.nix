@@ -236,9 +236,8 @@
     ];
     fontconfig = {
       enable = true;
-      antialiasing = true;
-      hinting = "slight";
-      subpixelRendering = "rgb";
+      hinting.enable = true;
+      subpixel.rgba = "rgb";
       defaultFonts = {
         serif = [ "PT Serif" "LXGW WenKai" "LXGW Wenkai TC" "Noto Serif CJK SC" ];
         sansSerif = [ "Google Sans" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
