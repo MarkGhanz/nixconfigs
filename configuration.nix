@@ -227,6 +227,9 @@
     lxgw-wenkai-screen
     lxgw-wenkai-tc
     google-fonts
+    corefonts
+    vista-fonts
+    vista-fonts-chs
   ];
 
   # programs.firefox.enable = true;
