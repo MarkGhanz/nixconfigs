@@ -200,7 +200,7 @@
       papirus-icon-theme
       bibata-cursors
       adw-gtk3
-      wechat
+      # wechat
       wpsoffice-cn
       mangojuice
       kdePackages.qt6ct
@@ -223,16 +223,16 @@
       nerd-fonts.caskaydia-cove
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
-      wqy_zenhei
-      wqy_microhei
       lxgw-neoxihei
       lxgw-wenkai
       lxgw-wenkai-screen
       lxgw-wenkai-tc
+      wqy_microhei
+      wqy_zenhei
       google-fonts
-      corefonts
-      vista-fonts
-      vista-fonts-chs
+      # corefonts
+      # vista-fonts
+      # vista-fonts-chs
     ];
     fontconfig = {
       enable = true;
@@ -240,11 +240,16 @@
       subpixel.rgba = "rgb";
       defaultFonts = {
         serif = [ "PT Serif" "LXGW WenKai" "LXGW Wenkai TC" "Noto Serif CJK SC" ];
-        sansSerif = [ "Google Sans" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
+        sansSerif = [ "Google Sans Flex" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
         monospace = [ "ProFont IIx Nerd Font Mono" "WenQuanYi Micro Hei Mono" ];
       };
     };
   };
+
+  services.flatpak.enable = true;
+  services.flatpak.packages = [
+    { appId = "com.tencent.WeChat"; origin = "flathub";  }
+  ];
 
   # programs.firefox.enable = true;
 
@@ -259,6 +264,8 @@
     libva-utils
     xwayland-satellite
     glib
+    udisks2
+    gvfs
   ];
 
   programs.steam = {

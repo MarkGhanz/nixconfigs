@@ -12,9 +12,10 @@
       url = "github:niri-wm/niri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
-  outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, nix-cachyos-kernel, ... }: {
+  outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, nix-cachyos-kernel, nix-flatpak, ... }: {
     nixosConfigurations.MYTB14P = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -46,6 +47,7 @@
             ];
           }
         )
+        nix-flatpak.nixosModules.nix-flatpak
       ];
     };
   };
