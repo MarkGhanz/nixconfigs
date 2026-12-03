@@ -12,8 +12,6 @@
       url = "github:niri-wm/niri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
   outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, nix-cachyos-kernel, nix-flatpak, ... }: {
     nixosConfigurations.MYTB14P = nixpkgs.lib.nixosSystem {
@@ -38,16 +36,6 @@
           home-manager.extraSpecialArgs = { inherit inputs; };
           home-manager.users.zero = ./home.nix;
         }
-        (
-          { ... }:
-          {
-            nixpkgs.overlays = [
-              # Use the exact nixpkgs revision as defined in this repo to ensure binary cache hits.
-              nix-cachyos-kernel.overlays.pinned
-            ];
-          }
-        )
-        nix-flatpak.nixosModules.nix-flatpak
       ];
     };
   };

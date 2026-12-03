@@ -16,12 +16,10 @@
     substituters = [
       "https://nix-community.cachix.org"
       "https://cache.numtide.com"
-      "https://cache.lantian.pub/lantian"
     ];
     trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
   };
 
@@ -42,7 +40,7 @@
   ];
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "MYTB14P"; # Define your hostname.
 
@@ -245,13 +243,6 @@
       };
     };
   };
-
-  services.flatpak.enable = true;
-  services.flatpak.packages = [
-    { appId = "com.tencent.WeChat"; origin = "flathub";  }
-  ];
-
-  # programs.firefox.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
