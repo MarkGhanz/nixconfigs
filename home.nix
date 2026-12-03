@@ -22,7 +22,6 @@ in
     name = cursorName;
     size = cursorSize;
     x11.enable = true;
-    # gtk.enable defaults to false, so Home Manager will not manage GTK files
   };
   dconf.settings = {
     "org/gnome/desktop/interface" = {
@@ -106,7 +105,7 @@ in
     subpixelRendering = "rgb";
     defaultFonts = {
       serif = [ "PT Serif" "LXGW WenKai" "LXGW Wenkai TC" "Noto Serif CJK SC" ];
-      sansSerif = [ "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
+      sansSerif = [ "Google Sans" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
       monospace = [ "ProFont IIx Nerd Font Mono" "WenQuanYi Micro Hei Mono" ];
     };
   };
