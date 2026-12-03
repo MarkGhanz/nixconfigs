@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, nix-cachyos-kernel, nix-flatpak, ... }: {
+  outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, ... }: {
     nixosConfigurations.MYTB14P = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
