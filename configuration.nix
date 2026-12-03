@@ -215,22 +215,37 @@
     shell = pkgs.brush;
   };
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.profont
-    nerd-fonts.caskaydia-cove
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-    wqy_zenhei
-    wqy_microhei
-    lxgw-neoxihei
-    lxgw-wenkai
-    lxgw-wenkai-screen
-    lxgw-wenkai-tc
-    google-fonts
-    corefonts
-    vista-fonts
-    vista-fonts-chs
-  ];
+  fonts = {
+    enableDefaultPackages = true;
+    fontDir.enable = true;
+    packages = with pkgs; [
+      nerd-fonts.profont
+      nerd-fonts.caskaydia-cove
+      noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
+      wqy_zenhei
+      wqy_microhei
+      lxgw-neoxihei
+      lxgw-wenkai
+      lxgw-wenkai-screen
+      lxgw-wenkai-tc
+      google-fonts
+      corefonts
+      vista-fonts
+      vista-fonts-chs
+    ];
+    fontconfig = {
+      enable = true;
+      antialiasing = true;
+      hinting = "slight";
+      subpixelRendering = "rgb";
+      defaultFonts = {
+        serif = [ "PT Serif" "LXGW WenKai" "LXGW Wenkai TC" "Noto Serif CJK SC" ];
+        sansSerif = [ "Google Sans" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
+        monospace = [ "ProFont IIx Nerd Font Mono" "WenQuanYi Micro Hei Mono" ];
+      };
+    };
+  };
 
   # programs.firefox.enable = true;
 
