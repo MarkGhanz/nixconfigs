@@ -198,7 +198,7 @@
       papirus-icon-theme
       bibata-cursors
       adw-gtk3
-      # wechat
+      wechat
       wpsoffice-cn
       mangojuice
       kdePackages.qt6ct
@@ -228,9 +228,9 @@
       wqy_microhei
       wqy_zenhei
       google-fonts
-      # corefonts
-      # vista-fonts
-      # vista-fonts-chs
+      corefonts
+      vista-fonts
+      vista-fonts-chs
     ];
     fontconfig = {
       enable = true;
