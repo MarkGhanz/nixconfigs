@@ -205,6 +205,7 @@
       mangojuice
       kdePackages.qt6ct
       qtengine
+      file-roller
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
