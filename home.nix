@@ -31,7 +31,7 @@ let
     lib.concatMapStrings
       (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "MiSans" ])
       [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
-    + fontRule "sans-serif" null [ "MiSans" "LXGW Neo XiHei Plus" ];
+    + fontRule "sans-serif" null [ "Google Sans" "LXGW Neo XiHei Plus" ];
   monoRules =
     lib.concatMapStrings
       (lang: fontRule "monospace" lang [ "ProFont IIx Nerd Font" "LXGW Bright Code GB NF" ])
@@ -148,7 +148,7 @@ in
           ${serifRules}
           ${sansRules}
           ${monoRules}
-          ${fontRule "system-ui" null [ "MiSans" ]}
+          ${fontRule "system-ui" null [ "Google Sans" ]}
         </fontconfig>
       '';
     };
