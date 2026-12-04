@@ -21,6 +21,8 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
+    max-jobs = 1;
+    cores = 0;
   };
 
   # Use the limine EFI boot loader.
@@ -97,10 +99,16 @@
       fcitx5-rime
     ];
   };
+  i18n.extraLocales = [
+    "zh_CN.GB18030/GB18030"
+    "zh_CN.UTF-8"
+  ];
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "modesetting" ];
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
 
   xdg.portal = {
     enable = true;
@@ -109,6 +117,7 @@
       xdg-desktop-portal-gnome
     ];
   };
+  xdg.directories.enable = true;
 
 
   programs.git = {
@@ -204,6 +213,7 @@
       kdePackages.qt6ct
       qtengine
       file-roller
+      kicad
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
@@ -226,6 +236,7 @@
       lxgw-wenkai-screen
       lxgw-wenkai-tc
       wqy_microhei
+      monaspace
       wqy_zenhei
       google-fonts
       corefonts
@@ -237,8 +248,8 @@
       hinting.enable = true;
       subpixel.rgba = "rgb";
       defaultFonts = {
-        serif = [ "PT Serif" "LXGW WenKai" "LXGW Wenkai TC" "Noto Serif CJK SC" ];
-        sansSerif = [ "Google Sans Flex" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
+        serif = [ "PT Serif" "LXGW WenKai" "Noto Serif CJK SC" ];
+        sansSerif = [ "Google Sans" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
         monospace = [ "ProFont IIx Nerd Font Mono" "WenQuanYi Micro Hei Mono" ];
       };
     };
@@ -255,8 +266,6 @@
     libva-utils
     xwayland-satellite
     glib
-    udisks2
-    gvfs
   ];
 
   programs.steam = {

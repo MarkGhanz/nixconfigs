@@ -106,68 +106,6 @@ in
     subpixelRendering = "rgb";
   };
 
-  xdg.configFile."wechat/fonts.conf".text = ''
-    <?xml version="1.0"?>
-    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
-    <fontconfig>
-      <include>/etc/fonts/fonts.conf</include>
-
-      ${builtins.concatStringsSep "\n" (map (family: ''
-        <match target="pattern">
-          <test name="family" compare="eq" qual="any">
-            <string>${family}</string>
-          </test>
-          <edit name="family" mode="assign" binding="strong">
-            <string>HarmonyOS Sans SC</string>
-          </edit>
-        </match>
-      '') [
-        "Microsoft YaHei"
-        "Microsoft YaHei UI"
-        "PingFang SC"
-        "Hiragino Sans GB"
-        "Noto Sans CJK SC"
-        "Noto Sans SC"
-        "SimHei"
-      ])}
-      <match target="pattern">
-        <edit name="weight" mode="assign" binding="strong">
-          <const>medium</const>
-        </edit>
-      </match>
-      <match target="pattern">
-        <edit name="family" mode="prepend" binding="strong">
-          <string>HarmonyOS Sans SC</string>
-        </edit>
-      </match>
-      <selectfont>
-        <rejectfont>
-          <pattern>
-            <patelt name="family">
-              <string>Google Sans</string>
-            </patelt>
-          </pattern>
-        </rejectfont>
-      </selectfont>
-      <selectfont>
-        <rejectfont>
-          <glob>*/NotoSansCJK-VF.otf.ttc</glob>
-        </rejectfont>
-      </selectfont>
-      <match target="font">
-        <edit name="antialias" mode="assign">
-          <bool>true</bool>
-        </edit>
-        <edit name="hinting" mode="assign">
-          <bool>false</bool>
-        </edit>
-        <edit name="rgba" mode="assign">
-          <const>none</const>
-        </edit>
-      </match>
-    </fontconfig>
-  '';
-
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
   # when a new Home Manager release introduces backwards
