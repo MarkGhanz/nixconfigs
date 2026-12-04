@@ -242,6 +242,7 @@
       corefonts
       vista-fonts
       vista-fonts-chs
+      plangothic
     ];
     fontconfig = {
       enable = true;
