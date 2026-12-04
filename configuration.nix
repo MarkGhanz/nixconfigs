@@ -29,6 +29,7 @@
   boot.loader.limine = {
     enable = true;
     enableNg = true;
+    secureBoot.enable = true;
     maxGenerations = 2;
     resolution = "1536x960";
   };
