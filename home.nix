@@ -1,9 +1,42 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   cursorName = "Bibata-Modern-Classic";
   cursorSize = 24;
   cursorPackage = pkgs.bibata-cursors;
+
+  # Replace only the matched generic family, preserving explicit application fonts.
+  fontRule = family: lang: fonts: ''
+    <match target="pattern">
+      <test name="family" compare="eq"><string>${family}</string></test>
+      ${lib.optionalString (lang != null) ''
+        <test name="lang" compare="contains"><string>${lang}</string></test>
+      ''}
+      <edit name="family" mode="assign" binding="strong">
+        ${lib.concatMapStrings (font: "<string>${font}</string>") fonts}
+      </edit>
+    </match>
+  '';
+  # Specific language rules run first and consume the generic family.
+  # Untagged Chinese defaults to simplified Chinese; ja/ko use MiSans.
+  serifRules =
+    lib.concatMapStrings
+      (lang: fontRule "serif" lang [ "PT Serif" "LXGW WenKai TC" ])
+      [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
+    + lib.concatMapStrings
+      (lang: fontRule "serif" lang [ "PT Serif" "LXGW WenKai GB" ])
+      [ "ja" "ko" ]
+    + fontRule "serif" null [ "PT Serif" "LXGW WenKai GB" ];
+  sansRules =
+    lib.concatMapStrings
+      (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "MiSans" ])
+      [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
+    + fontRule "sans-serif" null [ "MiSans" "LXGW Neo XiHei Plus" ];
+  monoRules =
+    lib.concatMapStrings
+      (lang: fontRule "monospace" lang [ "ProFont IIx Nerd Font" "LXGW Bright Code GB NF" ])
+      [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
+    + fontRule "monospace" null [ "ProFont IIx Nerd Font" "Monaspace Neon NF" ];
 in
 {
   # Home Manager needs a bit of information about you and the
@@ -25,9 +58,9 @@ in
   };
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      font-name = "Sans 12";
-      document-font-name = "Serif 12";
-      monospace-font-name = "Monospace 12";
+      font-name = "MiSans 12";
+      document-font-name = "LXGW Bright GB 12";
+      monospace-font-name = "ProFont IIx Nerd Font 12";
       cursor-theme = cursorName;
       cursor-size = cursorSize;
       icon-theme = "Papirus";
@@ -104,6 +137,21 @@ in
     antialiasing = true;
     hinting = "slight";
     subpixelRendering = "rgb";
+    # Own all selection rules here; do not also set defaultFonts in NixOS/HM.
+    configFile."font-preferences" = {
+      enable = true;
+      priority = 45;
+      text = ''
+        <?xml version="1.0"?>
+        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+        <fontconfig>
+          ${serifRules}
+          ${sansRules}
+          ${monoRules}
+          ${fontRule "system-ui" null [ "MiSans" ]}
+        </fontconfig>
+      '';
+    };
   };
 
   # This value determines the Home Manager release that your

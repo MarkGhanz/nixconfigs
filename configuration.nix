@@ -224,7 +224,7 @@
   };
 
   fonts = {
-    enableDefaultPackages = true;
+    enableDefaultPackages = false; # Only install the font packages listed below.
     fontDir.enable = true;
     packages = with pkgs; [
       nerd-fonts.profont
@@ -244,16 +244,6 @@
       vista-fonts-chs
       plangothic
     ];
-    fontconfig = {
-      enable = true;
-      hinting.enable = true;
-      subpixel.rgba = "rgb";
-      defaultFonts = {
-        serif = [ "PT Serif" "LXGW WenKai" "Noto Serif CJK SC" ];
-        sansSerif = [ "Google Sans" "HarmonyOS Sans SC" "LXGW Neo XiHei" ];
-        monospace = [ "ProFont IIx Nerd Font Mono" "WenQuanYi Micro Hei Mono" ];
-      };
-    };
   };
 
   # List packages installed in system profile.
@@ -267,6 +257,8 @@
     libva-utils
     xwayland-satellite
     glib
+    papirus-icon-theme
+    bibata-cursors
   ];
 
   programs.steam = {
