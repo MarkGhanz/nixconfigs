@@ -31,7 +31,7 @@ let
     lib.concatMapStrings
       (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "MiSans" ])
       [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
-    + fontRule "sans-serif" null [ "Google Sans" "LXGW Neo XiHei Plus" ];
+    + fontRule "sans-serif" null [ "MiSans" "LXGW Neo XiHei Plus" ];
   monoRules =
     lib.concatMapStrings
       (lang: fontRule "monospace" lang [ "ProFont IIx Nerd Font" "LXGW Bright Code GB NF" ])
@@ -58,7 +58,7 @@ in
   };
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      font-name = "MiSans 12";
+      font-name = "Google Sans 12";
       document-font-name = "LXGW Bright GB 12";
       monospace-font-name = "ProFont IIx Nerd Font 12";
       cursor-theme = cursorName;
