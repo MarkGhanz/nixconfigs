@@ -259,6 +259,7 @@
     glib
     papirus-icon-theme
     bibata-cursors
+    sbctl
   ];
 
   programs.steam = {
