@@ -56,14 +56,26 @@ in
     size = cursorSize;
     x11.enable = true;
   };
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      font-name = "Google Sans 12";
-      document-font-name = "LXGW Bright GB 12";
-      monospace-font-name = "ProFont IIx Nerd Font 12";
-      cursor-theme = cursorName;
-      cursor-size = cursorSize;
-      icon-theme = "Papirus";
+
+  gtk = {
+    enable = true;
+    cursorTheme = {
+      name = cursorName;
+      size = cursorSize;
+      package = cursorPackage;
+    };
+    font = {
+      name = "Google Sans";
+      package = pkgs.google-fonts;
+      size = 12;
+    };
+    gtk3.iconTheme = {
+      name = "Papirus";
+      package = pkgs.papirus-icon-theme;
+    };
+    gtk4.iconTheme = {
+      name = "Papirus";
+      package = pkgs.papirus-icon-theme;
     };
   };
 
