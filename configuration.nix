@@ -245,6 +245,7 @@
       qtengine
       file-roller
       kicad
+      obs-studio
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
