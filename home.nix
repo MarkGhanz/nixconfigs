@@ -21,12 +21,12 @@ let
   # Untagged Chinese defaults to simplified Chinese; ja/ko use MiSans VF.
   serifRules =
     lib.concatMapStrings
-      (lang: fontRule "serif" lang [ "PT Serif" "LXGW WenKai TC" ])
+      (lang: fontRule "serif" lang [ "LXGW WenKai TC" ])
       [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
     + lib.concatMapStrings
-      (lang: fontRule "serif" lang [ "PT Serif" "LXGW WenKai GB" ])
+      (lang: fontRule "serif" lang [ "LXGW WenKai GB" ])
       [ "ja" "ko" ]
-    + fontRule "serif" null [ "PT Serif" "LXGW WenKai GB" ];
+    + fontRule "serif" null [ "LXGW Bright GB" "LXGW WenKai GB" ];
   sansRules =
     lib.concatMapStrings
       (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "HarmonyOS Sans TC" ])
@@ -36,7 +36,7 @@ let
     lib.concatMapStrings
       (lang: fontRule "monospace" lang [ "ProFont IIx Nerd Font" "LXGW Bright Code GB NF" ])
       [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
-    + fontRule "monospace" null [ "ProFont IIx Nerd Font" "Monaspace Neon NF" ];
+    + fontRule "monospace" null [ "ProFont IIx Nerd Font" "Monaspace Argon NF" ];
 in
 {
   # Home Manager needs a bit of information about you and the
