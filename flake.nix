@@ -11,6 +11,7 @@
     niri-nix = {
       url = "git+https://codeberg.org/BANanaD3V/niri-nix";
     };
+    hyprland.url = "github:hyprwm/Hyprland";
   };
   outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, ... }: {
     nixosConfigurations.MYTB14P = nixpkgs.lib.nixosSystem {
