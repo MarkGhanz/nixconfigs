@@ -18,7 +18,7 @@ let
     </match>
   '';
   # Specific language rules run first and consume the generic family.
-  # Untagged Chinese defaults to simplified Chinese; ja/ko use MiSans.
+  # Untagged Chinese defaults to simplified Chinese; ja/ko use MiSans VF.
   serifRules =
     lib.concatMapStrings
       (lang: fontRule "serif" lang [ "PT Serif" "LXGW WenKai TC" ])
@@ -29,9 +29,9 @@ let
     + fontRule "serif" null [ "PT Serif" "LXGW WenKai GB" ];
   sansRules =
     lib.concatMapStrings
-      (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "MiSans" ])
+      (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "MiSans VF" ])
       [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
-    + fontRule "sans-serif" null [ "MiSans" "LXGW Neo XiHei Plus" ];
+    + fontRule "sans-serif" null [ "MiSans VF" "LXGW Neo XiHei Plus" ];
   monoRules =
     lib.concatMapStrings
       (lang: fontRule "monospace" lang [ "ProFont IIx Nerd Font" "LXGW Bright Code GB NF" ])
