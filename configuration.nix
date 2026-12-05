@@ -134,7 +134,6 @@
   services.xserver.videoDrivers = [ "modesetting" ];
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-  services.xserver.desktopManager.runXdgAutostartIfNone = true;
 
   xdg.portal = {
     enable = true;
