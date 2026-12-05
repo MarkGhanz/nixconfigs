@@ -129,24 +129,22 @@
         "type": "github"
       }
     },
-    "niri": {
+    "niri-nix": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796319393,
-        "narHash": "sha256-oUsmOyYmY3cGvXhdaB22LGw84X6RB4mNPvdtA4V/roc=",
-        "owner": "niri-wm",
-        "repo": "niri",
-        "rev": "6a6a6a79e010e4e89f48f9b0df511268c8231219",
-        "type": "github"
+        "lastModified": 1796230989,
+        "narHash": "sha256-CiWOgpitofT1DxYYwM52wi5ZVwfgdXwSNCJ2+jFtqrw=",
+        "ref": "refs/heads/main",
+        "rev": "d04815784531bf1fe5e467ab78e75378a2efcd41",
+        "revCount": 231,
+        "type": "git",
+        "url": "https://codeberg.org/BANanaD3V/niri-nix"
       },
       "original": {
-        "owner": "niri-wm",
-        "repo": "niri",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/BANanaD3V/niri-nix"
       }
     },
     "nixpkgs": {
@@ -168,6 +166,19 @@
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "revCount": 1133805,
@@ -184,8 +195,8 @@
         "aagl": "aagl",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
-        "niri": "niri",
-        "nixpkgs": "nixpkgs_2"
+        "niri-nix": "niri-nix",
+        "nixpkgs": "nixpkgs_3"
       }
     },
     "rust-overlay": {

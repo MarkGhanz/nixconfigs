@@ -8,9 +8,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    niri = {
-      url = "github:niri-wm/niri";
-      inputs.nixpkgs.follows = "nixpkgs";
+    niri-nix = {
+      url = "git+https://codeberg.org/BANanaD3V/niri-nix";
     };
   };
   outputs = inputs@{ self, nixpkgs, llm-agents, aagl, home-manager, ... }: {

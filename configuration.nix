@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      inputs.niri-nix.nixosModules.default
     ];
   nixpkgs.config.allowUnfree = true;
 
@@ -16,14 +17,40 @@
     substituters = [
       "https://nix-community.cachix.org"
       "https://cache.numtide.com"
+      "https://niri-nix.cachix.org"
     ];
     trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "niri-nix.cachix.org-1:SvFtqpDcf7Sm1SMJdby1/+Y+6f3Yt3/3PMcSTKPJNJ0="
     ];
     max-jobs = 1;
     cores = 0;
   };
+
+  nixpkgs.overlays = [
+    inputs.niri-nix.overlays.niri-nix
+    (final: prev: {
+      xwayland-satellite-unstable = prev.xwayland-satellite-unstable.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace src/lib.rs \
+            --replace-fail 'sd_notify::notify(true,' 'sd_notify::notify('
+        '';
+      });
+      wpsoffice-cn = prev.symlinkJoin {
+        name = "${prev.wpsoffice-cn.name}-wrapped";
+        paths = [ prev.wpsoffice-cn ];
+        nativeBuildInputs = [ prev.makeWrapper ];
+        postBuild = ''
+          for bin in "$out"/bin/*; do
+            wrapProgram "$bin" \
+              --prefix LD_LIBRARY_PATH : "${prev.libxcursor}/lib"
+          done
+        '';
+        inherit (prev.wpsoffice-cn) meta;
+      };
+    })
+  ];
 
   # Use the limine EFI boot loader.
   boot.loader.limine = {
@@ -126,7 +153,7 @@
   };
   programs.niri = {
     enable = true;
-    package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri;
+    package = pkgs.niri-unstable;
   };
   programs.dux-shell = {
     enable = true;
@@ -256,7 +283,7 @@
     ghostty
     vulkan-tools
     libva-utils
-    xwayland-satellite
+    xwayland-satellite-unstable
     glib
     papirus-icon-theme
     bibata-cursors
