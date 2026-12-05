@@ -31,7 +31,7 @@ let
     lib.concatMapStrings
       (lang: fontRule "sans-serif" lang [ "Noto Sans CJK TC" "HarmonyOS Sans TC" ])
       [ "zh-hant" "zh-tw" "zh-hk" "zh-mo" ]
-    + fontRule "sans-serif" null [ "LXGW Neo XiHei Plus" "HarmonyOS Sans" ];
+    + fontRule "sans-serif" null [ "HarmonyOS Sans SC" "LXGW Neo XiHei Plus" ];
   monoRules =
     lib.concatMapStrings
       (lang: fontRule "monospace" lang [ "ProFont IIx Nerd Font" "LXGW Bright Code GB NF" ])
