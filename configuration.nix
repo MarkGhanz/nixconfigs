@@ -122,6 +122,7 @@
     fcitx5.addons = with pkgs; [
       fcitx5-rime
     ];
+    fcitx5.waylandFrontend = true;
   };
   i18n.extraLocales = [
     "zh_CN.GB18030/GB18030"
@@ -133,6 +134,7 @@
   services.xserver.videoDrivers = [ "modesetting" ];
   services.udisks2.enable = true;
   services.gvfs.enable = true;
+  services.xserver.desktopManager.runXdgAutostartIfNone = true;
 
   xdg.portal = {
     enable = true;
