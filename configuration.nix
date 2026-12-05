@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      inputs.niri-nix.nixosModules.default
     ];
   nixpkgs.config.allowUnfree = true;
 
@@ -17,14 +16,12 @@
     substituters = [
       "https://nix-community.cachix.org"
       "https://cache.numtide.com"
-      "https://niri-nix.cachix.org"
       "https://hyprland.cachix.org"
     ];
     trusted-substituters = ["https://hyprland.cachix.org"];
     trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "niri-nix.cachix.org-1:SvFtqpDcf7Sm1SMJdby1/+Y+6f3Yt3/3PMcSTKPJNJ0="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
     ];
     trusted-users = ["zero"];
@@ -33,14 +30,9 @@
   };
 
   nixpkgs.overlays = [
-    inputs.niri-nix.overlays.niri-nix
+    inputs.niri.overlays.default
+    inputs.xwayland-satellite.overlays.default
     (final: prev: {
-      xwayland-satellite-unstable = prev.xwayland-satellite-unstable.overrideAttrs (old: {
-        postPatch = (old.postPatch or "") + ''
-          substituteInPlace src/lib.rs \
-            --replace-fail 'sd_notify::notify(true,' 'sd_notify::notify('
-        '';
-      });
       wpsoffice-cn = prev.symlinkJoin {
         name = "${prev.wpsoffice-cn.name}-wrapped";
         paths = [ prev.wpsoffice-cn ];
@@ -157,7 +149,7 @@
   };
   programs.niri = {
     enable = true;
-    package = pkgs.niri-unstable;
+    package = pkgs.niri;
   };
   programs.hyprland = {
     enable = true;
@@ -292,7 +284,7 @@
     ghostty
     vulkan-tools
     libva-utils
-    xwayland-satellite-unstable
+    xwayland-satellite
     glib
     papirus-icon-theme
     bibata-cursors
