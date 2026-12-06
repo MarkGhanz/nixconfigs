@@ -265,7 +265,15 @@
       bibata-cursors
       adw-gtk3
       wechat
-      wpsoffice-cn
+      (wpsoffice-cn.overrideAttrs (oldAttrs: {
+          postInstall = (oldAttrs.postInstall or "") + ''
+            find $out -name "wpscloudsvr" -type f -exec sh -c '
+              rm -f "$1"
+              printf "#!/bin/sh\nexit 0\n" > "$1"
+              chmod +x "$1"
+            ' _ {} \;
+          '';
+        }))
       mangojuice
       kdePackages.qt6ct
       qtengine
