@@ -96,8 +96,6 @@
       intel-compute-runtime
     ];
   };
-  nixpkgs.config.rocmSupport = true;
-  nixpkgs.config.rocmTargets = [ "gfx1201" ];
   hardware.bluetooth = {
     enable = true;
   };
@@ -284,7 +282,6 @@
       kicad
       obs-studio
       wl-clipboard
-      comfyui
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
