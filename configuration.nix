@@ -33,18 +33,30 @@
     inputs.niri.overlays.default
     inputs.xwayland-satellite.overlays.default
     (final: prev: {
-      wpsoffice-cn = prev.symlinkJoin {
-        name = "${prev.wpsoffice-cn.name}-wrapped";
-        paths = [ prev.wpsoffice-cn ];
-        nativeBuildInputs = [ prev.makeWrapper ];
-        postBuild = ''
-          for bin in "$out"/bin/*; do
-            wrapProgram "$bin" \
-              --prefix LD_LIBRARY_PATH : "${prev.libxcursor}/lib"
-          done
-        '';
-        inherit (prev.wpsoffice-cn) meta;
-      };
+      wpsoffice-cn =
+        let
+          unwrapped = prev.wpsoffice-cn.overrideAttrs (oldAttrs: {
+            postInstall = (oldAttrs.postInstall or "") + ''
+              find $out -name "wpscloudsvr" -type f -exec sh -c '
+                rm -f "$1"
+                printf "#!/bin/sh\nexit 0\n" > "$1"
+                chmod +x "$1"
+              ' _ {} \;
+            '';
+          });
+        in
+        prev.symlinkJoin {
+          name = "${unwrapped.name}-wrapped";
+          paths = [ unwrapped ];
+          nativeBuildInputs = [ prev.makeWrapper ];
+          postBuild = ''
+            for bin in "$out"/bin/*; do
+              wrapProgram "$bin" \
+                --prefix LD_LIBRARY_PATH : "${prev.libxcursor}/lib"
+            done
+          '';
+          inherit (unwrapped) meta;
+        };
     })
   ];
 
@@ -265,15 +277,7 @@
       bibata-cursors
       adw-gtk3
       wechat
-      (wpsoffice-cn.overrideAttrs (oldAttrs: {
-          postInstall = (oldAttrs.postInstall or "") + ''
-            find $out -name "wpscloudsvr" -type f -exec sh -c '
-              rm -f "$1"
-              printf "#!/bin/sh\nexit 0\n" > "$1"
-              chmod +x "$1"
-            ' _ {} \;
-          '';
-        }))
+      wpsoffice-cn
       mangojuice
       kdePackages.qt6ct
       qtengine
