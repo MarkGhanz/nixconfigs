@@ -283,7 +283,7 @@
       kicad
       obs-studio
       wl-clipboard
-      # comfyui
+      comfyui
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
