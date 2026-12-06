@@ -25,8 +25,6 @@
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
     ];
     trusted-users = ["zero"];
-    max-jobs = 1;
-    cores = 0;
   };
 
   nixpkgs.overlays = [
@@ -285,7 +283,7 @@
       kicad
       obs-studio
       wl-clipboard
-      comfyui
+      # comfyui
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
