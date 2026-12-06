@@ -87,6 +87,10 @@
     ];
   };
   nixpkgs.config.rocmSupport = true;
+  hardware.bluetooth = {
+    enable = true;
+  };
+  services.adw-bluetooth.enable = true;
 
   services.upower.enable = true;
 
@@ -215,6 +219,12 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    jack.enable = true;
+  };
+  security.rtkit = {
+    enable = true;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
