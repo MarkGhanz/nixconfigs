@@ -97,6 +97,7 @@
     ];
   };
   nixpkgs.config.rocmSupport = true;
+  nixpkgs.config.rocmTargets = [ "gfx1201" ];
   hardware.bluetooth = {
     enable = true;
   };
