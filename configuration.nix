@@ -255,6 +255,7 @@
       file-roller
       kicad
       obs-studio
+      wl-clipboard
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
