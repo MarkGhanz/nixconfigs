@@ -238,9 +238,9 @@
       (google-chrome.override {
         commandLineArgs = [
           "--enable-zero-copy"
+          "--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,AcceleratedVideoEncoder"
           "--enable-wayland-ime"
           "--wayland-text-input-version=3"
-          "--enable-features=AcceleratedVideoEncoder"
         ];
       })
       qtengine
