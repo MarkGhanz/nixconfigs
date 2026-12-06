@@ -96,12 +96,29 @@
 
   services.tlp = {
     enable = true;
+    pd.enable = true;
     settings = {
+      CPU_DRIVER_OPMODE_ON_AC = "active";
+      CPU_DRIVER_OPMODE_ON_BAT= "active";
+      CPU_DRIVER_OPMODE_ON_SAV= "active";
+
       CPU_SCALING_GOVERNOR_ON_AC = "powersave";
       CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+      CPU_SCALING_GOVERNOR_ON_SAV = "powersave";
 
       CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
       CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      CPU_ENERGY_PERF_POLICY_ON_SAV= "power";
+
+      CPU_BOOST_ON_AC=1;
+      CPU_BOOST_ON_BAT=1;
+      CPU_BOOST_ON_SAV=0;
+
+      CPU_HWP_DYN_BOOST_ON_AC=1;
+      CPU_HWP_DYN_BOOST_ON_BAT=1;
+      CPU_HWP_DYN_BOOST_ON_SAV=0;
+
+      DISK_DEVICES="nvme1n1";
 
       # Optional helps save long term battery health
       START_CHARGE_THRESH_BAT0 = 70; # 40 and below it starts to charge
