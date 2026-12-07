@@ -305,6 +305,7 @@
       obs-studio
       wl-clipboard
       epiphany
+      pnpm
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
