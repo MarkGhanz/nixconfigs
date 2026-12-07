@@ -368,8 +368,8 @@
     bibata-cursors
     sbctl
     (lib.hiPrio fastStdenv.cc)
-    (lib.lowPrio clang)
-    lld
+    (lib.lowPrio llvmPackages_23.clang)
+    llvmPackages_23.lld
     mold
     wild
   ];
