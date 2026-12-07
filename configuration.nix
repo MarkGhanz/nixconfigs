@@ -322,7 +322,7 @@
       freerouting
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       codex
-      hatgpt
+      chatgpt
       claude-code
       opencode
       antigravity-hub
