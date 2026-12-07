@@ -367,6 +367,7 @@
     papirus-icon-theme
     bibata-cursors
     sbctl
+    cargo
   ];
 
   programs.steam = {
