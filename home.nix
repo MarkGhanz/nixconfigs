@@ -51,6 +51,7 @@ in
 
   home.sessionPath = [
     "$HOME/.cargo/bin"
+    "$HOME/.local/bin"
   ];
 
   home.pointerCursor = {
