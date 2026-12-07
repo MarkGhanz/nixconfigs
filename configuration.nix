@@ -367,7 +367,11 @@
     papirus-icon-theme
     bibata-cursors
     sbctl
-    cargo
+    (lib.hiPrio fastStdenv.cc)
+    (lib.lowPrio clang)
+    lld
+    mold
+    wild
   ];
 
   programs.steam = {

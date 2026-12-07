@@ -47,6 +47,11 @@ in
   home.packages = with pkgs; [
     nil
     nixd
+    rustup
+  ];
+
+  home.sessionPath = [
+    "$HOME/.cargo/bin"
   ];
 
   home.pointerCursor = {
