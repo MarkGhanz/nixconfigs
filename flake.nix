@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1.*";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     llm-agents.url = "github:numtide/llm-agents.nix";
     aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
     home-manager = {

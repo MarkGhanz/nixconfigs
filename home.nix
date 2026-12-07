@@ -18,7 +18,6 @@ let
     </match>
   '';
   # Specific language rules run first and consume the generic family.
-  # Untagged Chinese defaults to simplified Chinese; ja/ko use MiSans VF.
   serifRules =
     lib.concatMapStrings
       (lang: fontRule "serif" lang [ "LXGW WenKai TC" ])
