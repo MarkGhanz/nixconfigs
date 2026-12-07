@@ -304,11 +304,13 @@
       kicad
       obs-studio
       wl-clipboard
+      epiphany
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       chatgpt
       claude-code
       opencode
       antigravity-hub
+      dsh
     ]);
     shell = pkgs.brush;
   };
