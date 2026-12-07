@@ -108,6 +108,12 @@
   # Set your time zone.
   time.timeZone = "America/Chicago";
 
+  # security
+  security.sudo-rs = {
+    enable = true;
+    execWheelOnly = true;
+  };
+
   # hardware
   hardware.graphics = {
     enable = true;
