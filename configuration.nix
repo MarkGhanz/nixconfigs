@@ -27,6 +27,28 @@
     trusted-users = ["zero"];
   };
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      # Core C/C++ runtime (libstdc++.so.6, libgcc_s.so.1, libgomp)
+      stdenv.cc.cc.lib
+      # Compression / TLS / general wheel deps
+      zlib
+      zstd
+      xz
+      openssl
+      # Needed by PyTorch ROCm wheels (libhsa-runtime64 / libamdhip64)
+      libdrm
+      numactl
+      elfutils
+      # Needed by ComfyUI / custom nodes (e.g. opencv-python, pillow, media nodes)
+      libGL
+      glib
+      libxcb
+      ffmpeg-headless
+    ];
+  };
+
   nixpkgs.overlays = [
     inputs.niri.overlays.default
     inputs.xwayland-satellite.overlays.default

@@ -132,6 +132,20 @@ in
     };
   };
 
+  programs.uv = {
+    enable = true;
+    python = {
+      prune = true;
+      default = [
+        "3.14"
+      ];
+      versions = [
+        "3.14t"
+        "3.10"
+      ];
+    };
+  };
+
   programs.starship = {
     enable = true;
     enableBashIntegration = true;
