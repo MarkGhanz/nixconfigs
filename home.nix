@@ -89,17 +89,6 @@ in
     platformTheme.name = "qtengine";
   };
 
-
-  programs.chromium = {
-    enable = true;
-    commandLineArgs = [
-      "--enable-zero-copy"
-      "--enable-wayland-ime"
-      "--wayland-text-input-version=3"
-      "--enable-features=AcceleratedVideoEncoder"
-    ];
-  };
-
   programs.bash = {
     enable = true;
     initExtra = ''
