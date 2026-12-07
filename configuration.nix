@@ -46,6 +46,13 @@
       glib
       libxcb
       ffmpeg-headless
+      # needed by konnect-eda
+      gtk3
+      gdk-pixbuf
+      cairo
+      dbus
+      webkitgtk_4_1
+      libsoup_3
     ];
   };
 
