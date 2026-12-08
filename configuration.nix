@@ -229,6 +229,7 @@
   programs.dux-shell = {
     enable = true;
     systemd.enable = true;
+    systemd.target = "niri-session.target";
   };
   programs.dux-files = {
     enable = true;
@@ -268,6 +269,15 @@
       }
     '';
     configHome = "/home/zero";
+  };
+
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = true;
+    systemd.target = "umbriel-session.target";
+  };
+  programs.umbriel = {
+    enable = true;
   };
 
   # Configure keymap in X11
