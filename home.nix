@@ -98,6 +98,9 @@ in
     ];
     fcitx5.waylandFrontend = true;
   };
+  wayland.windowManager.mango = {
+    enable = true;
+  };
 
   programs.bash = {
     enable = true;

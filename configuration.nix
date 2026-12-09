@@ -218,9 +218,6 @@
     portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     withUWSM = true;
   };
-  programs.mango = {
-    enable = true;
-  };
   programs.dux-shell = {
     enable = true;
     systemd.enable = true;
