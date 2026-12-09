@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, ... }:
 
 let
   cursorName = "Bibata-Modern-Classic";
@@ -42,6 +42,8 @@ in
   # paths it should manage.
   home.username = "zero";
   home.homeDirectory = "/home/zero";
+
+  imports = [ inputs.mango.hmModules.mango ];
 
   home.packages = with pkgs; [
     nil
