@@ -43,7 +43,7 @@ in
   home.username = "zero";
   home.homeDirectory = "/home/zero";
 
-  imports = [ inputs.mango.hmModules.mango ];
+  imports = [ inputs.mangowm.hmModules.mango ];
 
   home.packages = with pkgs; [
     nil
