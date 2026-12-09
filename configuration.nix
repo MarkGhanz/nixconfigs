@@ -319,6 +319,7 @@
       epiphany
       pnpm
       freerouting
+      usbimager
     ]) ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       codex
       chatgpt
@@ -370,6 +371,7 @@
     (lib.hiPrio fastStdenv.cc)
     (lib.lowPrio llvmPackages_23.clang)
     llvmPackages_23.lld
+    llvmPackages_23.openmp
     mold
     wild
     gnumake
