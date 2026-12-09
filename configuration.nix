@@ -181,14 +181,6 @@
     # keyMap = "us";
     useXkbConfig = true; # use xkb.options in tty.
   };
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5.addons = with pkgs; [
-      fcitx5-rime
-    ];
-    fcitx5.waylandFrontend = true;
-  };
   i18n.extraLocales = [
     "zh_CN.GB18030/GB18030"
     "zh_CN.UTF-8/UTF-8"
