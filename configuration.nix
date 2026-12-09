@@ -380,6 +380,8 @@
     automake
     libtool
     patch
+    ninja
+    meson
     rocmPackages.rocminfo
     rocmPackages.rocm-smi
     clinfo
