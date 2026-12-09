@@ -2,7 +2,7 @@
 
 let
   rocmVersion = "10.2.0";
-  rocmFamily = "gfx110X-all"; # change to your GPU family (or "multiarch")
+  rocmFamily = "gfx120X-all"; # change to your GPU family (or "multiarch")
 
   rocm = pkgs.stdenvNoCC.mkDerivation {
     pname = "rocm-therock";
