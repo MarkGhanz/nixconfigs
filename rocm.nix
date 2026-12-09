@@ -54,6 +54,25 @@ let
       runHook preInstall
       mkdir -p "$out"
       cp -a ./* "$out/"
+
+      # Configure clang/clang++ to find NixOS glibc and libstdc++ headers/libs
+      cat >> "$out/lib/llvm/bin/rocm.cfg" <<EOF
+
+-cxx-isystem ${pkgs.stdenv.cc.cc}/include/c++/${pkgs.stdenv.cc.cc.version}
+-cxx-isystem ${pkgs.stdenv.cc.cc}/include/c++/${pkgs.stdenv.cc.cc.version}/x86_64-unknown-linux-gnu
+-idirafter ${pkgs.stdenv.cc.libc.dev}/include
+-B${pkgs.stdenv.cc.cc}/lib/gcc/x86_64-unknown-linux-gnu/${pkgs.stdenv.cc.cc.version}
+--gcc-toolchain=${pkgs.stdenv.cc.cc}
+-B${pkgs.stdenv.cc.libc}/lib/
+-L${pkgs.stdenv.cc.cc}/lib/gcc/x86_64-unknown-linux-gnu/${pkgs.stdenv.cc.cc.version}
+-L${pkgs.stdenv.cc.cc.lib}/lib
+-L${pkgs.stdenv.cc.cc.libgcc}/lib
+-L${pkgs.stdenv.cc.libc}/lib
+-Wl,-dynamic-linker=${pkgs.stdenv.cc.libc}/lib/ld-linux-x86-64.so.2
+-Wl,-rpath,${pkgs.stdenv.cc.cc.lib}/lib
+-Wl,-rpath,${pkgs.stdenv.cc.cc.libgcc}/lib
+EOF
+
       runHook postInstall
     '';
   };
