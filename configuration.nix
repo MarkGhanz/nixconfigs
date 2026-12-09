@@ -130,7 +130,6 @@
       intel-media-driver
       vpl-gpu-rt
       intel-compute-runtime
-      rocmPackages.clr.icd
     ];
   };
   hardware.bluetooth = {

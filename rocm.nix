@@ -29,6 +29,7 @@ let
       libxml2
       openssl
       libffi
+      python3
     ];
 
     # Critical: stripping breaks embedded AMDGPU fatbins / device bitcode
@@ -36,9 +37,16 @@ let
     dontConfigure = true;
     dontBuild = true;
 
-    # Optional: if the tarball includes optional bindings (e.g. MPI/Python) you don't need,
-    # add any reported missing .so names here after the first build attempt.
-    autoPatchelfIgnoreMissingDeps = [ ];
+    # rocgdb ships one binary per Python version (3.10-3.14); only pkgs.python3 is
+    # linked above, so ignore the unused Python versions and legacy libcrypt.
+    autoPatchelfIgnoreMissingDeps = [
+      "libpython3.10.so.1.0"
+      "libpython3.11.so.1.0"
+      "libpython3.12.so.1.0"
+      "libpython3.13.so.1.0"
+      "libpython3.14.so.1.0"
+      "libcrypt.so.1"
+    ];
 
     sourceRoot = ".";
 
