@@ -371,6 +371,14 @@
     llvmPackages_23.lld
     mold
     wild
+    gnumake
+    binutils
+    pkg-config
+    cmake
+    autoconf
+    automake
+    libtool
+    patch
   ];
 
   programs.steam = {
