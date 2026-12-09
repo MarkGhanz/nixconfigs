@@ -1,42 +1,64 @@
 { pkgs, ... }:
 
 let
-  rocm = pkgs.symlinkJoin {
-    name = "rocm";
-    paths = with pkgs.rocmPackages; [
-      rocm-core
-      rocm-runtime
-      rocm-device-libs
-      rocm-comgr
-      rocm-cmake
-      rocminfo
-      rocm-smi
+  rocmVersion = "10.2.0";
+  rocmFamily = "gfx110X-all"; # change to your GPU family (or "multiarch")
 
-      # HIP
-      clr
-      hipcc
-      hipify
+  rocm = pkgs.stdenvNoCC.mkDerivation {
+    pname = "rocm-therock";
+    version = rocmVersion;
 
-      # Math libraries
-      rocblas
-      hipblas
-      hipblaslt
-      rocfft
-      hipfft
-      rocsolver
-      hipsolver
-      rocsparse
-      hipsparse
-      rocrand
-      hiprand
+    src = pkgs.fetchurl {
+      url = "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-${rocmFamily}-${rocmVersion}.tar.gz";
+      hash = "sha256-z3XKN4htzZAE+ms32kHP804bDIZaR3zLdqNcVTxI8x0="; # replace with prefetch hash
+    };
 
-      # Machine learning
-      miopen
-      rccl
+    nativeBuildInputs = with pkgs; [
+      autoPatchelfHook
     ];
+
+    buildInputs = with pkgs; [
+      stdenv.cc.cc.lib
+      libdrm
+      numactl
+      elfutils
+      zlib
+      zstd
+      xz
+      ncurses
+      libxml2
+      openssl
+      libffi
+    ];
+
+    # Critical: stripping breaks embedded AMDGPU fatbins / device bitcode
+    dontStrip = true;
+    dontConfigure = true;
+    dontBuild = true;
+
+    # Optional: if the tarball includes optional bindings (e.g. MPI/Python) you don't need,
+    # add any reported missing .so names here after the first build attempt.
+    autoPatchelfIgnoreMissingDeps = [ ];
+
+    sourceRoot = ".";
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p "$out"
+      cp -a ./* "$out/"
+      runHook postInstall
+    '';
   };
+
+  # OpenCL ICD pointing at ROCm 10.2 instead of nixpkgs' 7.2.4 clr.icd
+  rocmOpenclIcd = pkgs.writeTextDir
+    "etc/OpenCL/vendors/amdocl64.icd"
+    "${rocm}/lib/libamdocl64.so\n";
 in
 {
+  hardware.graphics.extraPackages = [
+    rocmOpenclIcd
+  ];
 
   environment.systemPackages = [
     rocm
