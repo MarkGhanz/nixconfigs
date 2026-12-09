@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./rocm.nix
     ];
   nixpkgs.config.allowUnfree = true;
 
@@ -129,6 +130,7 @@
       intel-media-driver
       vpl-gpu-rt
       intel-compute-runtime
+      rocmPackages.clr.icd
     ];
   };
   hardware.bluetooth = {
@@ -379,6 +381,9 @@
     automake
     libtool
     patch
+    rocmPackages.rocminfo
+    rocmPackages.rocm-smi
+    clinfo
   ];
 
   programs.steam = {
